@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Issue, IssueStatus, TimelineEvent, User } from '../types';
 import StatusBadge from '../components/StatusBadge';
 import IssueIcon from '../components/IssueIcon';
+import { useLanguage } from '../i18n/LanguageContext';
 import { ChevronLeft, MapPin, Send, AlertTriangle, CheckCircle, ShieldAlert, Building2, CalendarClock, User as UserIcon, ArrowLeftRight, Maximize2, X, ChevronRight, Edit, Shield, Upload, Save } from 'lucide-react';
 
 interface ComplaintDetailsPageProps {
@@ -12,6 +13,7 @@ interface ComplaintDetailsPageProps {
 }
 
 const ComplaintDetailsPage: React.FC<ComplaintDetailsPageProps> = ({ issues, onUpdateIssue, user }) => {
+  const { t } = useLanguage();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const issue = issues.find(i => i.id === id);

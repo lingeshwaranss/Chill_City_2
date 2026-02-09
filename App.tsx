@@ -10,6 +10,10 @@ import NewReportPage from './pages/NewReportPage';
 import LoginPage from './pages/LoginPage';
 import InboxPage from './pages/InboxPage';
 
+// i18n
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import { LanguageSelector } from './i18n/LanguageSelector';
+
 // Data
 import { MOCK_ISSUES } from './constants';
 import { Issue, User as UserType, Message } from './types';
@@ -43,6 +47,7 @@ const NavLink: React.FC<{ to: string; icon: React.ReactNode; label: string; mobi
 };
 
 const FeedbackModal: React.FC<{ onClose: () => void; onSend: (topic: string, description: string) => void }> = ({ onClose, onSend }) => {
+    const { t } = useLanguage();
     const [topic, setTopic] = useState('');
     const [description, setDescription] = useState('');
     const [isSent, setIsSent] = useState(false);
@@ -69,7 +74,7 @@ const FeedbackModal: React.FC<{ onClose: () => void; onSend: (topic: string, des
                     <div className="bg-blue-50 p-2 rounded-full">
                         <MessageSquare size={24} />
                     </div>
-                    <h2 className="text-xl font-bold">Feedback & Support</h2>
+                    <h2 className="text-xl font-bold">{t.feedbackTitle}</h2>
                 </div>
 
                 {isSent ? (
@@ -77,37 +82,37 @@ const FeedbackModal: React.FC<{ onClose: () => void; onSend: (topic: string, des
                         <div className="mx-auto w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4">
                             <CheckCircle size={32} />
                         </div>
-                        <h3 className="text-xl font-bold text-slate-800 mb-2">Message Sent!</h3>
-                        <p className="text-gray-500 mb-6">Your message has been sent to the Admin. Thank you for your feedback.</p>
+                        <h3 className="text-xl font-bold text-slate-800 mb-2">{t.messageSent}</h3>
+                        <p className="text-gray-500 mb-6">{t.thanksFeedback}</p>
                         <button onClick={onClose} className="bg-gray-100 text-gray-600 font-bold py-2 px-6 rounded-lg hover:bg-gray-200 transition-colors">
-                            Close
+                            {t.close}
                         </button>
                     </div>
                 ) : (
                     <>
                         <p className="text-gray-600 mb-6 text-sm">
-                            Found a bug? Have a suggestion? Fill out the form below to send a message directly to the admin inbox.
+                            {t.feedbackDescription}
                         </p>
 
                         <form onSubmit={handleSubmit} className="space-y-4 mb-8">
                             <div>
-                                <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Topic</label>
+                                <label className="block text-xs font-bold text-gray-500 uppercase mb-1">{t.topic}</label>
                                 <input 
                                     type="text" 
                                     required
                                     value={topic}
                                     onChange={(e) => setTopic(e.target.value)}
-                                    placeholder="e.g., App Crash, Map Issue, Suggestion"
+                                    placeholder={t.topicPlaceholder}
                                     className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary outline-none transition-all"
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Description</label>
+                                <label className="block text-xs font-bold text-gray-500 uppercase mb-1">{t.description}</label>
                                 <textarea 
                                     required
                                     value={description}
                                     onChange={(e) => setDescription(e.target.value)}
-                                    placeholder="Please describe the issue or idea in detail..."
+                                    placeholder={t.descriptionPlaceholder}
                                     rows={4}
                                     className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary outline-none transition-all resize-none"
                                 />
@@ -116,15 +121,15 @@ const FeedbackModal: React.FC<{ onClose: () => void; onSend: (topic: string, des
                                 type="submit"
                                 className="w-full bg-primary text-white font-bold py-3 rounded-lg hover:bg-blue-800 transition-colors flex items-center justify-center shadow-lg shadow-blue-900/10"
                             >
-                                <Send size={18} className="mr-2" /> Send Message
+                                <Send size={18} className="mr-2" /> {t.sendMessage}
                             </button>
                         </form>
 
                         <div className="border-t border-gray-100 pt-6">
-                            <p className="text-xs text-gray-400 font-bold uppercase text-center mb-4">Direct Contact Info</p>
+                            <p className="text-xs text-gray-400 font-bold uppercase text-center mb-4">{t.directContactInfo}</p>
                             <div className="grid grid-cols-1 gap-3">
                                 <div className="bg-gray-50 p-3 rounded-lg border border-gray-200 group hover:border-primary/30 transition-colors">
-                                    <span className="block text-xs font-bold text-gray-500 uppercase mb-1">Email</span>
+                                    <span className="block text-xs font-bold text-gray-500 uppercase mb-1">{t.email}</span>
                                     <a href="mailto:lingeshwaranssmani@gmail.com" className="block text-sm font-bold text-slate-800 group-hover:text-primary break-all transition-colors">lingeshwaranssmani@gmail.com</a>
                                 </div>
                             </div>
@@ -136,7 +141,8 @@ const FeedbackModal: React.FC<{ onClose: () => void; onSend: (topic: string, des
     );
 };
 
-const App: React.FC = () => {
+const AppContent: React.FC = () => {
+  const { t } = useLanguage();
   const [issues, setIssues] = useState<Issue[]>(MOCK_ISSUES);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -192,7 +198,7 @@ const App: React.FC = () => {
                             </div>
                         ) : (
                             <Link to="/login" className="flex items-center text-[10px] text-gray-400 hover:text-primary transition-colors font-semibold uppercase tracking-wider">
-                                <Lock size={8} className="mr-1" /> Admin Login
+                                <Lock size={8} className="mr-1" /> {t.adminLogin}
                             </Link>
                         )}
                     </div>
@@ -206,17 +212,17 @@ const App: React.FC = () => {
 
             {/* Desktop Nav */}
             <nav className="hidden md:flex items-center space-x-8">
-                <Link to="/" className="text-sm font-bold text-gray-600 hover:text-primary transition-colors uppercase tracking-wide">Issue Map</Link>
+                <Link to="/" className="text-sm font-bold text-gray-600 hover:text-primary transition-colors uppercase tracking-wide">{t.issueMap}</Link>
                 <Link to="/dashboard" className="text-sm font-bold text-gray-600 hover:text-primary transition-colors uppercase tracking-wide">
-                    {user?.role === 'admin' ? 'Cloud Dashboard' : 'My Complaints'}
+                    {user?.role === 'admin' ? t.cloudDashboard : t.myComplaints}
                 </Link>
                 <Link to="/report" className="bg-primary hover:bg-blue-800 text-white px-6 py-2.5 rounded shadow-lg shadow-blue-900/20 text-sm font-bold transition-all transform hover:-translate-y-0.5">
-                    Report Issue
+                    {t.reportIssue}
                 </Link>
                 
                 {/* Admin Inbox Icon */}
                 {user?.role === 'admin' && (
-                    <Link to="/inbox" className="text-gray-400 hover:text-primary relative" title="Inbox">
+                    <Link to="/inbox" className="text-gray-400 hover:text-primary relative" title={t.inbox}>
                         <Mail size={20} />
                         {messages.length > 0 && (
                             <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
@@ -226,11 +232,14 @@ const App: React.FC = () => {
                     </Link>
                 )}
 
-                <button onClick={() => setShowFeedback(true)} className="text-gray-400 hover:text-primary" title="Feedback">
+                <button onClick={() => setShowFeedback(true)} className="text-gray-400 hover:text-primary" title={t.feedbackSupport}>
                     <MessageSquare size={20} />
                 </button>
+                
+                <LanguageSelector />
+                
                 {user && (
-                    <button onClick={handleLogout} className="text-gray-400 hover:text-danger ml-4" title="Logout">
+                    <button onClick={handleLogout} className="text-gray-400 hover:text-danger ml-4" title={t.logout}>
                         <LogOut size={20} />
                     </button>
                 )}
@@ -250,27 +259,31 @@ const App: React.FC = () => {
                             {user.role === 'admin' && <Shield className="text-red-500" size={20} />}
                         </div>
                     )}
-                    <NavLink mobile to="/" icon={<MapIcon />} label="Issues Map" onClick={() => setIsMobileMenuOpen(false)}/>
-                    <NavLink mobile to="/dashboard" icon={<List />} label={user?.role === 'admin' ? "Cloud Dashboard" : "My Complaints"} onClick={() => setIsMobileMenuOpen(false)}/>
-                    <NavLink mobile to="/report" icon={<Plus />} label="Report New Issue" onClick={() => setIsMobileMenuOpen(false)}/>
+                    <NavLink mobile to="/" icon={<MapIcon />} label={t.issueMap} onClick={() => setIsMobileMenuOpen(false)}/>
+                    <NavLink mobile to="/dashboard" icon={<List />} label={user?.role === 'admin' ? t.cloudDashboard : t.myComplaints} onClick={() => setIsMobileMenuOpen(false)}/>
+                    <NavLink mobile to="/report" icon={<Plus />} label={t.reportIssue} onClick={() => setIsMobileMenuOpen(false)}/>
                     
                     {user?.role === 'admin' && (
-                        <NavLink mobile to="/inbox" icon={<Mail />} label={`Inbox (${messages.length})`} onClick={() => setIsMobileMenuOpen(false)}/>
+                        <NavLink mobile to="/inbox" icon={<Mail />} label={`${t.inbox} (${messages.length})`} onClick={() => setIsMobileMenuOpen(false)}/>
                     )}
 
                     <button 
                         onClick={() => { setShowFeedback(true); setIsMobileMenuOpen(false); }}
                         className="flex items-center p-4 text-sm font-bold text-gray-600 hover:text-primary transition-colors"
                     >
-                         <MessageSquare className="mr-3" size={20} /> Feedback & Support
+                         <MessageSquare className="mr-3" size={20} /> {t.feedbackSupport}
                     </button>
+                    
+                    <div className="px-4 py-4 border-t border-gray-200">
+                        <LanguageSelector />
+                    </div>
 
                     {user ? (
                         <button 
                             onClick={handleLogout}
                             className="flex items-center p-4 text-sm font-bold text-danger hover:bg-red-50 rounded mt-2 transition-colors"
                         >
-                            <LogOut className="mr-3" size={20} /> Logout
+                            <LogOut className="mr-3" size={20} /> {t.logout}
                         </button>
                     ) : (
                         <Link 
@@ -278,7 +291,7 @@ const App: React.FC = () => {
                             onClick={() => setIsMobileMenuOpen(false)}
                             className="flex items-center p-4 text-sm font-bold text-primary hover:bg-blue-50 rounded mt-2 transition-colors"
                         >
-                            <UserIcon className="mr-3" size={20} /> Admin Login
+                            <UserIcon className="mr-3" size={20} /> {t.adminLogin}
                         </Link>
                     )}
                     
@@ -311,8 +324,8 @@ const App: React.FC = () => {
         <nav className="md:hidden h-16 bg-white border-t border-gray-200 px-2 pb-safe z-[1000] shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] relative">
             <div className="flex justify-between items-center w-full h-full px-2">
                 <div className="flex-1 flex justify-around">
-                    <NavLink to="/" icon={<MapIcon size={24} />} label="Map" />
-                    <NavLink to="/dashboard" icon={<List size={24} />} label="Track" />
+                    <NavLink to="/" icon={<MapIcon size={24} />} label={t.map} />
+                    <NavLink to="/dashboard" icon={<List size={24} />} label={t.track} />
                 </div>
                 
                 <div className="w-16"></div>
@@ -324,21 +337,21 @@ const App: React.FC = () => {
                                 <Mail size={24} />
                                 {messages.length > 0 && <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>}
                             </div>
-                        } label="Inbox" />
+                        } label={t.inbox} />
                     ) : (
                         <button onClick={() => setShowFeedback(true)} className="flex flex-col items-center justify-center w-full h-full space-y-1 text-gray-400 hover:text-primary">
                             <MessageSquare size={24} />
-                             <span className="text-[10px] font-medium">Feedback</span>
+                             <span className="text-[10px] font-medium">{t.feedbackSupport.split(' ')[0]}</span>
                         </button>
                     )}
                     
                     {user ? (
                          <button onClick={handleLogout} className="flex flex-col items-center justify-center w-full h-full space-y-1 text-gray-400 hover:text-danger">
                             <LogOut size={24} />
-                            <span className="text-[10px] font-medium">Exit</span>
+                            <span className="text-[10px] font-medium">{t.exit}</span>
                         </button>
                     ) : (
-                         <NavLink to="/login" icon={<UserIcon size={24} />} label="Admin" />
+                         <NavLink to="/login" icon={<UserIcon size={24} />} label={t.admin} />
                     )}
                 </div>
             </div>
@@ -355,6 +368,14 @@ const App: React.FC = () => {
 
       </div>
     </HashRouter>
+  );
+};
+
+const App: React.FC = () => {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 };
 

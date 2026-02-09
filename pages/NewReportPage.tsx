@@ -5,6 +5,7 @@ import { CHENNAI_CENTER } from '../constants';
 import { analyzeIssueImage } from '../services/geminiService';
 import { Camera, MapPin, Loader2, Sparkles, AlertCircle, RefreshCw, Smartphone, Mail, Phone, Clock, ArrowLeft } from 'lucide-react';
 import { MapContainer, TileLayer, Marker } from 'react-leaflet';
+import { useLanguage } from '../i18n/LanguageContext';
 import L from 'leaflet';
 
 const iconUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png';
@@ -30,6 +31,7 @@ interface NewReportPageProps {
 }
 
 const NewReportPage: React.FC<NewReportPageProps> = ({ onAddIssue, existingIssues, user }) => {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   
   // States
@@ -293,19 +295,19 @@ const NewReportPage: React.FC<NewReportPageProps> = ({ onAddIssue, existingIssue
                   <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6 text-red-500 shadow-inner">
                       <Clock size={40} />
                   </div>
-                  <h2 className="text-2xl font-bold text-slate-800 mb-2">Report Limit Reached</h2>
+                  <h2 className="text-2xl font-bold text-slate-800 mb-2">{t.reportLimitReached}</h2>
                   <p className="text-slate-600 mb-6 text-sm">
-                      To ensure quality and prevent spam, users can only submit one report every 48 hours.
+                      {t.reportLimitMessage}
                   </p>
                   <div className="bg-gray-50 rounded-lg p-4 mb-6 border border-gray-200">
-                      <span className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">Next Report Available In</span>
-                      <span className="text-3xl font-black text-primary">{cooldownRemaining} Hours</span>
+                      <span className="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-1">{t.nextReportAvailableIn}</span>
+                      <span className="text-3xl font-black text-primary">{cooldownRemaining} {t.hours}</span>
                   </div>
                   <button 
                     onClick={() => navigate('/dashboard')}
                     className="w-full bg-primary text-white font-bold py-3 rounded-lg hover:bg-blue-800 shadow-lg shadow-blue-900/10 transition-transform active:scale-95"
                   >
-                      Go to My Complaints
+                      {t.goToMyComplaints}
                   </button>
               </div>
           </div>
@@ -316,7 +318,7 @@ const NewReportPage: React.FC<NewReportPageProps> = ({ onAddIssue, existingIssue
     <div className="h-full flex flex-col items-center p-4 overflow-y-auto pb-24 bg-background">
       
       <div className="w-full max-w-lg">
-        <h1 className="text-2xl font-bold mb-4 text-center text-primary">GPS Issue Reporter</h1>
+        <h1 className="text-2xl font-bold mb-4 text-center text-primary">{t.gpsIssueReporter}</h1>
         
         <div className="flex justify-between mb-6 relative px-4">
             <div className="absolute top-1/2 left-4 right-4 h-0.5 bg-gray-300 -z-10"></div>
@@ -337,7 +339,7 @@ const NewReportPage: React.FC<NewReportPageProps> = ({ onAddIssue, existingIssue
                                 className="w-full h-full object-cover"
                             />
                             <div className="absolute top-4 left-4 bg-black/50 text-white px-2 py-1 rounded text-xs flex items-center">
-                                <MapPin size={12} className="mr-1 text-accent" /> {locationName || "Locating..."}
+                                <MapPin size={12} className="mr-1 text-accent" /> {locationName || t.locating}
                             </div>
                             <button 
                                 onClick={capturePhoto}

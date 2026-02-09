@@ -2,6 +2,7 @@ import React from 'react';
 import { Message, User } from '../types';
 import { Mail, Clock, ArrowLeft, Inbox } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface InboxPageProps {
     messages: Message[];
@@ -9,6 +10,7 @@ interface InboxPageProps {
 }
 
 const InboxPage: React.FC<InboxPageProps> = ({ messages, user }) => {
+    const { t } = useLanguage();
     const navigate = useNavigate();
 
     // Protection: Only allow admins

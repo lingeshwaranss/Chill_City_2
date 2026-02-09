@@ -3,12 +3,14 @@ import { useNavigate, Link } from 'react-router-dom';
 import { ADMIN_EMAILS } from '../constants';
 import { User } from '../types';
 import { Mail, ArrowRight, X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface LoginPageProps {
   onLogin: (user: User) => void;
 }
 
 const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const navigate = useNavigate();
 
@@ -40,12 +42,12 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 <span className="font-black text-white text-3xl">C</span>
             </div>
             <h1 className="text-2xl font-bold text-primary">CHILL CITY</h1>
-            <p className="text-gray-500 text-sm">Administrative Access</p>
+            <p className="text-gray-500 text-sm">{t.administrativeAccess}</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
             <div>
-                <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Email Address</label>
+                <label className="block text-xs font-bold text-gray-500 uppercase mb-1">{t.emailAddress}</label>
                 <div className="relative">
                     <Mail className="absolute left-3 top-3 text-gray-400" size={18} />
                     <input 
@@ -63,16 +65,16 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 type="submit" 
                 className="w-full bg-primary hover:bg-blue-800 text-white font-bold py-3 rounded-lg shadow-lg shadow-blue-900/20 flex items-center justify-center transition-all group"
             >
-                Secure Login <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                {t.secureLogin} <ArrowRight size={18} className="ml-2 group-hover:translate-x-1 transition-transform" />
             </button>
         </form>
 
         <div className="mt-6 pt-6 border-t border-gray-100 text-center">
              <Link to="/" className="text-sm text-gray-400 hover:text-primary font-medium">
-                Cancel and return to Public View
+                {t.cancelAndReturn}
              </Link>
              <p className="text-[10px] text-gray-300 mt-4">
-                Authorized Personnel Only.
+                {t.authorizedPersonnelOnly}
              </p>
         </div>
       </div>

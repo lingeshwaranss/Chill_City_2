@@ -4,6 +4,7 @@ import StatusBadge from '../components/StatusBadge';
 import IssueIcon from '../components/IssueIcon';
 import { Link } from 'react-router-dom';
 import { Filter, ChevronRight, CheckCircle, Clock, FileText, Download, Shield } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import jsPDF from "jspdf";
 
 interface DashboardPageProps {
@@ -24,6 +25,7 @@ const StatCard: React.FC<{ label: string; value: number; color: string; icon: Re
 );
 
 const DashboardPage: React.FC<DashboardPageProps> = ({ issues, user }) => {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState<IssueStatus | 'All'>('All');
   
   const isAdmin = user?.role === 'admin';
@@ -183,9 +185,9 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ issues, user }) => {
 
       {/* Stats Row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <StatCard label="Total Reported" value={stats.total} color="bg-blue-600" icon={<FileText className="text-blue-600" />} />
-          <StatCard label="In Progress" value={stats.pending} color="bg-yellow-500" icon={<Clock className="text-yellow-600" />} />
-          <StatCard label="Resolved" value={stats.resolved} color="bg-green-600" icon={<CheckCircle className="text-green-600" />} />
+          <StatCard label={t.totalComplaints} value={stats.total} color="bg-blue-600" icon={<FileText className="text-blue-600" />} />
+          <StatCard label={t.pendingComplaints} value={stats.pending} color="bg-yellow-500" icon={<Clock className="text-yellow-600" />} />
+          <StatCard label={t.resolvedComplaints} value={stats.resolved} color="bg-green-600" icon={<CheckCircle className="text-green-600" />} />
       </div>
 
       {/* Filter Bar */}
@@ -196,16 +198,16 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ issues, user }) => {
                 onChange={(e) => setFilter(e.target.value as any)}
                 className="appearance-none bg-white border border-gray-300 text-slate-700 py-2.5 pl-4 pr-10 rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer text-sm font-medium shadow-sm"
              >
-                 <option value="All">All Statuses</option>
-                 <option value={IssueStatus.NEW}>New</option>
-                 <option value={IssueStatus.IN_PROGRESS}>In Progress</option>
-                 <option value={IssueStatus.RESOLVED}>Resolved</option>
+                 <option value="All">{t.all} {t.status}</option>
+                 <option value={IssueStatus.NEW}>{t.new}</option>
+                 <option value={IssueStatus.IN_PROGRESS}>{t.inProgress}</option>
+                 <option value={IssueStatus.RESOLVED}>{t.resolved}</option>
                  <option value={IssueStatus.DISPUTED}>Disputed</option>
              </select>
              <Filter size={16} className="absolute right-3 top-3.5 text-gray-400 pointer-events-none" />
           </div>
           <Link to="/report" className="text-sm text-primary font-bold hover:underline md:hidden">
-              + New Report
+              + {t.reportIssue}
           </Link>
       </div>
 
@@ -213,12 +215,12 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ issues, user }) => {
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
          {/* Desktop Table Header */}
          <div className="hidden md:grid grid-cols-12 gap-4 p-4 border-b border-gray-200 text-xs font-bold text-gray-500 uppercase tracking-wider bg-gray-50">
-             <div className="col-span-2">Complaint ID</div>
-             <div className="col-span-2">Type</div>
-             <div className="col-span-2">Authority</div>
-             <div className="col-span-2">Deadline</div>
+             <div className="col-span-2">ID</div>
+             <div className="col-span-2">{t.issueType}</div>
+             <div className="col-span-2">{t.assignedTo}</div>
+             <div className="col-span-2">{t.deadline}</div>
              <div className="col-span-2">Location</div>
-             <div className="col-span-1">Status</div>
+             <div className="col-span-1">{t.status}</div>
              <div className="col-span-1 text-right">Action</div>
          </div>
 
@@ -226,7 +228,7 @@ const DashboardPage: React.FC<DashboardPageProps> = ({ issues, user }) => {
          {displayedIssues.length === 0 ? (
              <div className="p-12 text-center text-gray-400">
                 <FileText size={48} className="mx-auto mb-4 opacity-20" />
-                <p>No complaints found matching criteria.</p>
+                <p>{t.noIssuesFound}</p>
              </div>
          ) : (
              displayedIssues.map(issue => (

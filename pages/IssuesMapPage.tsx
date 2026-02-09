@@ -4,12 +4,14 @@ import IssueCard from '../components/IssueCard';
 import { Issue, LatLng } from '../types';
 import { CHENNAI_CENTER } from '../constants';
 import { Search, Filter } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface IssuesMapPageProps {
   issues: Issue[];
 }
 
 const IssuesMapPage: React.FC<IssuesMapPageProps> = ({ issues }) => {
+  const { t } = useLanguage();
   const [selectedIssueId, setSelectedIssueId] = useState<string | undefined>(undefined);
   const [mapCenter, setMapCenter] = useState<LatLng>(CHENNAI_CENTER);
   const [mapZoom, setMapZoom] = useState<number>(13);
@@ -34,7 +36,7 @@ const IssuesMapPage: React.FC<IssuesMapPageProps> = ({ issues }) => {
                 <Search className="text-gray-400 mr-2" size={18} />
                 <input 
                     type="text" 
-                    placeholder="Search location..." 
+                    placeholder={t.searchLocation}
                     className="bg-transparent border-none focus:outline-none text-gray-800 text-sm flex-1 placeholder-gray-400"
                 />
                 <button className="text-primary hover:bg-blue-50 p-2 rounded-full transition-colors">
@@ -49,7 +51,7 @@ const IssuesMapPage: React.FC<IssuesMapPageProps> = ({ issues }) => {
                 <div className="flex justify-between items-center mb-2 md:hidden">
                     <div className="w-12 h-1 bg-gray-300 rounded-full mx-auto" />
                 </div>
-                <h2 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">Nearby Issues</h2>
+                <h2 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-2">{t.nearbyIssues}</h2>
                 {issues.map(issue => (
                     <IssueCard 
                         key={issue.id} 
